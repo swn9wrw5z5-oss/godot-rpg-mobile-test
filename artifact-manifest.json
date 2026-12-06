@@ -18,8 +18,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 2822,
-      "sha256": "ce02c869d6ed99d91f8296381c687e6068f9741f2564f8e20fd64b3b0435234c"
+      "bytes": 8324,
+      "sha256": "f30fabd2d7cdb898bd0df7909fa81aa652c6de1132a16c93f0f95d5a80a73eef"
     },
     {
       "file": "index.js",
@@ -28,8 +28,8 @@
     },
     {
       "file": "index.pck",
-      "bytes": 10038664,
-      "sha256": "9ccbdf82d0b2450e7d9c815acc76d1fad18ba50fd43268eb80d547581bd1a16a"
+      "bytes": 10038712,
+      "sha256": "93fa1994261ef9e2654fa32359850ee58f5a5057379e8513b0ce3a13e3c1e52f"
     },
     {
       "file": "index.wasm",
@@ -38,13 +38,13 @@
     },
     {
       "file": "platform.mjs",
-      "bytes": 2754,
-      "sha256": "a91386dcd0e0c9611699e7d28c9b749154e07a3bd3a1b2766acc33676c98e8d7"
+      "bytes": 2976,
+      "sha256": "d6ce8a6fe039f96bdcd4652b62cccf43d6d9e5eaa61ed46c8290154c87a8f224"
     },
     {
       "file": "playable.webmanifest",
-      "bytes": 279,
-      "sha256": "95ab5d8f80f3045c341d0628fe436769455a510f6585734e74b761412badb9c7"
+      "bytes": 311,
+      "sha256": "e6ad03ae44caad125b22cbec6cfa7d0314c2da03a2b63690311c6480332b312d"
     },
     {
       "file": "touch-icon.png",
@@ -63,8 +63,8 @@
     },
     {
       "file": "v6/src/base/core.mjs",
-      "bytes": 4655,
-      "sha256": "1d274839f45d24663a90999570c806d9d728f2058ec4962f84a44bc0d6c5d15e"
+      "bytes": 4745,
+      "sha256": "fb6da5994300a3279d12fd529024e7a78e92f085395eb12f0c1b6f5d12b7042c"
     },
     {
       "file": "v6/src/base/random.mjs",
@@ -73,13 +73,13 @@
     },
     {
       "file": "v6/src/base/sampling.mjs",
-      "bytes": 1485,
-      "sha256": "ee5b51045224be5447fdac510aff965645c336caa6bed9d12a7e43371031f11c"
+      "bytes": 1545,
+      "sha256": "f013cc3dcab51bbc5d3bb9f03063942b66c1a4f5a2427d9f85e84a4290fc959b"
     },
     {
       "file": "v6/src/core.mjs",
-      "bytes": 13775,
-      "sha256": "d1e417122f74520fcdd06158510ced0515662db686bbbaccef8017b3e456cfdc"
+      "bytes": 13835,
+      "sha256": "445621e617d25d91f2dfaaa80b4f1a2df9cccda510519721ae90b9d1630e3ba1"
     }
   ],
   "packPaths": [

@@ -1,5 +1,5 @@
-import {createRng} from './random.mjs';
-import {IDS} from './attributes.mjs';
+import {createRng} from './random.mjs?build=v0.1.1-3e8263a6961d4bc4';
+import {IDS} from './attributes.mjs?build=v0.1.1-3e8263a6961d4bc4';
 function pick(pool,weight,rng){
   const positive=pool.filter(item=>weight(item)>0),sum=positive.reduce((n,item)=>n+weight(item),0);
   if(!positive.length||!Number.isFinite(sum)||sum<=0)throw new Error('EMPTY_WEIGHT_POOL');

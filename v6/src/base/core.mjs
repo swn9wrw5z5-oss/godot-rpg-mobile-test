@@ -1,6 +1,6 @@
-import {FORMAT,ALGORITHM,allocate,validateSettings} from './attributes.mjs';
-import {fingerprint} from './random.mjs';
-import {sampleBirth,sampleGrades} from './sampling.mjs';
+import {FORMAT,ALGORITHM,allocate,validateSettings} from './attributes.mjs?build=v0.1.1-3e8263a6961d4bc4';
+import {fingerprint} from './random.mjs?build=v0.1.1-3e8263a6961d4bc4';
+import {sampleBirth,sampleGrades} from './sampling.mjs?build=v0.1.1-3e8263a6961d4bc4';
 export {allocate,FORMAT,ALGORITHM};
 export const TABLES=['species','skills','skill-links','skill-levels','species-bindings'];
 export function validateBundle(bundle){

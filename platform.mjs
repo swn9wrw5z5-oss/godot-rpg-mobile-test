@@ -1,4 +1,4 @@
-import {createGenerator, exportCharacter} from './v6/src/core.mjs';
+import {createGenerator, exportCharacter} from './v6/src/core.mjs?build=v0.1.1-3e8263a6961d4bc4';
 
 // 只適配瀏覽器；抽取、配點與成本均由封存核心負責。
 export function generateDocument(bundle, seed, index, speciesId) {
@@ -7,7 +7,7 @@ export function generateDocument(bundle, seed, index, speciesId) {
 }
 
 export async function installPlatform(host = window) {
-  const response = await fetch(new URL('./v6/config/bundle.json', import.meta.url));
+  const response = await fetch(new URL('./v6/config/bundle.json?build=v0.1.1-3e8263a6961d4bc4', import.meta.url));
   if (!response.ok) throw new Error(`V6 設定載入失敗：${response.status}`);
   const bundle = await response.json();
   const probe = document.createElement('div');
@@ -46,6 +46,10 @@ export async function installPlatform(host = window) {
     safeInsets() {
       const css = getComputedStyle(probe);
       return JSON.stringify([css.paddingLeft, css.paddingTop, css.paddingRight, css.paddingBottom].map(parseFloat));
+    },
+    viewportSize() {
+      const rect = document.getElementById('canvas').getBoundingClientRect();
+      return JSON.stringify([rect.width, rect.height]);
     }
   };
   return host.RPGMobile;
