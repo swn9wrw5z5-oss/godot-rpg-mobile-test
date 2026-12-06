@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>RPG Mobile Playable V0.1 — Mobile Web V1</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html,body {margin:0;width:100%;height:100%;overflow:hidden;background:#10151e;color:#ebe5d8;font-family:system-ui,sans-serif;}
+    #canvas {display:block;touch-action:none;outline:none;width:100%;height:100%;}
+    #status {position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;box-sizing:border-box;background:#10151e;}
+    #notice {white-space:pre-wrap;overflow-wrap:anywhere;max-width:36em;}
+    #progress {max-width:80%;}
+  </style>
+  
+<link rel="manifest" href="./playable.webmanifest"><link rel="apple-touch-icon" href="./touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+<body>
+  <canvas id="canvas" tabindex="0">此瀏覽器不支援遊戲畫布。</canvas>
+  <noscript>請啟用 JavaScript。</noscript>
+  <div id="status"><div id="notice">正在載入手機操作驗收版…</div><progress id="progress"></progress></div>
+  <script src="index.js"></script>
+  <script>
+    const rpgCanvas = document.getElementById("canvas"); const rpgGetContext = rpgCanvas.getContext.bind(rpgCanvas); rpgCanvas.getContext = (kind, attributes) => rpgGetContext(kind, kind === "webgl2" ? {...attributes, antialias:true} : attributes);
+    const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":10038664,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const GODOT_THREADS_ENABLED = false;
+    const engine = new Engine(GODOT_CONFIG);
+    const status = document.getElementById('status');
+    const notice = document.getElementById('notice');
+    const progress = document.getElementById('progress');
+    const missing = Engine.getMissingFeatures({threads:GODOT_THREADS_ENABLED});
+    async function start() {
+      if (missing.length) throw new Error('此瀏覽器缺少必要功能：'+missing.join('、'));
+      const platform = await import('./platform.mjs');
+      await platform.installPlatform();
+      await engine.startGame({onProgress(current,total){
+        if(total>0){progress.max=total;progress.value=current;}
+        else progress.removeAttribute('value');
+      }});
+      status.remove();
+    }
+    start().catch(error=>{console.error(error);notice.textContent='啟動失敗：'+error.message;progress.hidden=true;});
+  </script>
+</body>
+</html>
+
