@@ -1,5 +1,5 @@
-import {createGenerator as createBase,validateBundle as validateBase,TABLES,allocate,exportCharacter,FORMAT} from './base/core.mjs?build=v0.1.1-3e8263a6961d4bc4';
-import {createRng,fingerprint} from './base/random.mjs?build=v0.1.1-3e8263a6961d4bc4';
+import {createGenerator as createBase,validateBundle as validateBase,TABLES,allocate,exportCharacter,FORMAT} from './base/core.mjs?build=v0.1.2-ab691fea103844f9';
+import {createRng,fingerprint} from './base/random.mjs?build=v0.1.2-ab691fea103844f9';
 export {allocate,exportCharacter,FORMAT};
 export const ALGORITHM='v6-pools-four-stages-v3/optional-count-first-acquired-free';
 export function blankFoundation(bundle){return {format:bundle.format,settings:bundle.settings,tables:Object.fromEntries(TABLES.map(n=>[n,{format:`rpg-v6-${n}-v1`,rows:[]}]))};}

@@ -18,8 +18,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 8324,
-      "sha256": "f30fabd2d7cdb898bd0df7909fa81aa652c6de1132a16c93f0f95d5a80a73eef"
+      "bytes": 10854,
+      "sha256": "120b79bc11a1693c321d3520555646c85d0f331334079345a346e88fbac9a7c0"
     },
     {
       "file": "index.js",
@@ -28,8 +28,8 @@
     },
     {
       "file": "index.pck",
-      "bytes": 10038712,
-      "sha256": "93fa1994261ef9e2654fa32359850ee58f5a5057379e8513b0ce3a13e3c1e52f"
+      "bytes": 10047808,
+      "sha256": "cd7cfafa38ca0c803f4f33e29b52bbc5e24c1bd73211740dc5cbe4c5fcd2103e"
     },
     {
       "file": "index.wasm",
@@ -39,12 +39,12 @@
     {
       "file": "platform.mjs",
       "bytes": 2976,
-      "sha256": "d6ce8a6fe039f96bdcd4652b62cccf43d6d9e5eaa61ed46c8290154c87a8f224"
+      "sha256": "c6b0e356c986ce9eaa274045e68210a0661b4d7a58ef07e3fb4dbca5b917d1bc"
     },
     {
       "file": "playable.webmanifest",
       "bytes": 311,
-      "sha256": "e6ad03ae44caad125b22cbec6cfa7d0314c2da03a2b63690311c6480332b312d"
+      "sha256": "15cdf19277cdbd47f928ac4e3137605dadb61b1130776e69d3168d2eb5766bcf"
     },
     {
       "file": "touch-icon.png",
@@ -64,7 +64,7 @@
     {
       "file": "v6/src/base/core.mjs",
       "bytes": 4745,
-      "sha256": "fb6da5994300a3279d12fd529024e7a78e92f085395eb12f0c1b6f5d12b7042c"
+      "sha256": "1ed38d22628129f34b57f985c249a1c9e71051edafa83f56e41d39c0911bc324"
     },
     {
       "file": "v6/src/base/random.mjs",
@@ -74,12 +74,12 @@
     {
       "file": "v6/src/base/sampling.mjs",
       "bytes": 1545,
-      "sha256": "f013cc3dcab51bbc5d3bb9f03063942b66c1a4f5a2427d9f85e84a4290fc959b"
+      "sha256": "990c635d10d0065dea6fa0114047c2950fe59ec298dcef9009ff89abe3c89e1d"
     },
     {
       "file": "v6/src/core.mjs",
       "bytes": 13835,
-      "sha256": "445621e617d25d91f2dfaaa80b4f1a2df9cccda510519721ae90b9d1630e3ba1"
+      "sha256": "89efe27954c9700966609dfa5d71c8bf0fbc52fc351291f4ce3db096516c0e6d"
     }
   ],
   "packPaths": [
@@ -98,6 +98,7 @@
     ".godot/exported/133200997/export-2bfcf6186f0950e21e8c0c28368daca9-foldout.scn",
     ".godot/exported/133200997/export-33e6277e78c8d33bdf6580f89b58c7f4-ranged_stats.res",
     ".godot/exported/133200997/export-4420b045015803bcc267343db3f92aab-shield.res",
+    ".godot/exported/133200997/export-46bc8feaca363bc5be4f23722fab0d8a-mobile_playable_v012.scn",
     ".godot/exported/133200997/export-476bc82031662a74c2d771bf9dca8fc1-combat_test.scn",
     ".godot/exported/133200997/export-4bf29b4137b099ee864e4eda5e67a600-melee_stats.res",
     ".godot/exported/133200997/export-5065a1908cebfc9738b3038b61640290-magic_stone.res",
@@ -209,6 +210,7 @@
     "scenes/link_stone_lab.tscn.remap",
     "scenes/minimal_mobile_v1.tscn.remap",
     "scenes/mobile_playable_v01.tscn.remap",
+    "scenes/mobile_playable_v012.tscn.remap",
     "scenes/operation_overlap_lab.tscn.remap",
     "scenes/operation_shape_lab.tscn.remap",
     "scenes/pathfinding_test.tscn.remap",
@@ -448,6 +450,8 @@
     "scripts/platform/browser_platform.gdc",
     "scripts/platform/browser_save.gd.remap",
     "scripts/platform/browser_save.gdc",
+    "scripts/platform/mobile_display_app.gd.remap",
+    "scripts/platform/mobile_display_app.gdc",
     "scripts/portrait/drag_overlay.gd.remap",
     "scripts/portrait/drag_overlay.gdc",
     "scripts/portrait/joystick_placeholder.gd.remap",

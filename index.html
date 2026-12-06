@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="rpg-web-display-version" content="0.1.1"><meta name="rpg-release-build" content="v0.1.1-3e8263a6961d4bc4"><title>RPG Mobile Playable V0.1.1</title>
+  <meta name="rpg-web-display-version" content="0.1.2"><meta name="rpg-release-build" content="v0.1.2-ab691fea103844f9"><title>RPG Mobile Playable V0.1.2</title>
   <link rel="icon" href="data:,">
   <style>
     html,body {margin:0;width:100%;height:100%;overflow:hidden;background:#10151e;color:#ebe5d8;font-family:system-ui,sans-serif;}
@@ -13,15 +13,15 @@
     #progress {max-width:80%;}
   </style>
   
-<link rel="manifest" href="./playable.webmanifest?build=v0.1.1-3e8263a6961d4bc4"><link rel="apple-touch-icon" href="./touch-icon.png?build=v0.1.1-3e8263a6961d4bc4"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="modulepreload" href="./platform.mjs?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-1s6Kb+A5+Wvc1GUrYszPQ9bZ5eqmHtRsgpAVTIeo8iQ=" crossorigin="anonymous">
-<link rel="modulepreload" href="./v6/src/core.mjs?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-RFYh5hfSXZHy36qoC08aLfnMzaUQUZchrpC50WMOO6E=" crossorigin="anonymous">
-<link rel="modulepreload" href="./v6/src/base/core.mjs?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-+22lmUMAoyedEv1SkCTnp46S8IU5XrEvDBtvXRK3BCw=" crossorigin="anonymous">
-<link rel="modulepreload" href="./v6/src/base/attributes.mjs?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-xat8nJbFKUX1bmpGxNI4YXQ2KcZZNES2C0cJ5JaRd44=" crossorigin="anonymous">
-<link rel="modulepreload" href="./v6/src/base/random.mjs?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-B+pex7QvKj9WEKbU8S8EoEEWOq1jtRwqE9Q795B4EoQ=" crossorigin="anonymous">
-<link rel="modulepreload" href="./v6/src/base/sampling.mjs?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-8BPMPcq1G7xdO7nwMGOUK2bBpPWiQn2fhehKQpD8lZs=" crossorigin="anonymous">
+<link rel="manifest" href="./playable.webmanifest?build=v0.1.2-ab691fea103844f9"><link rel="apple-touch-icon" href="./touch-icon.png?build=v0.1.2-ab691fea103844f9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="modulepreload" href="./platform.mjs?build=v0.1.2-ab691fea103844f9" integrity="sha256-xrDjVsmGzp6qJ0BF5oIQoGYbTXpY7wfj+028pbkX0bw=" crossorigin="anonymous">
+<link rel="modulepreload" href="./v6/src/core.mjs?build=v0.1.2-ab691fea103844f9" integrity="sha256-ie/ieVTJcAlmYJ36XXHIvw+8Uvw1EpH0zj2wllFsDm0=" crossorigin="anonymous">
+<link rel="modulepreload" href="./v6/src/base/core.mjs?build=v0.1.2-ab691fea103844f9" integrity="sha256-HtONImKBKfNLV/mFwkmhyecQUe2vqD9W5B05wJEbwyQ=" crossorigin="anonymous">
+<link rel="modulepreload" href="./v6/src/base/attributes.mjs?build=v0.1.2-ab691fea103844f9" integrity="sha256-xat8nJbFKUX1bmpGxNI4YXQ2KcZZNES2C0cJ5JaRd44=" crossorigin="anonymous">
+<link rel="modulepreload" href="./v6/src/base/random.mjs?build=v0.1.2-ab691fea103844f9" integrity="sha256-B+pex7QvKj9WEKbU8S8EoEEWOq1jtRwqE9Q795B4EoQ=" crossorigin="anonymous">
+<link rel="modulepreload" href="./v6/src/base/sampling.mjs?build=v0.1.2-ab691fea103844f9" integrity="sha256-mQxjXRDQBl3qb6ARQEfClQ/lnsKY3O+QCf+Jq+PInh0=" crossorigin="anonymous">
 </head>
 <body>
-<div id="release-version" aria-label="版本 V0.1.1" style="position:fixed;right:12px;top:max(8px,env(safe-area-inset-top));z-index:20;pointer-events:none;font:14px system-ui;color:#ebe5d8;background:#10151eee;padding:3px 6px;border:1px solid #536073;border-radius:3px">V0.1.1</div>
+<div id="release-version" aria-label="版本 V0.1.2" style="position:fixed;right:12px;top:max(8px,env(safe-area-inset-top));z-index:20;pointer-events:none;font:14px system-ui;color:#ebe5d8;background:#10151eee;padding:3px 6px;border:1px solid #536073;border-radius:3px">V0.1.2</div>
   <canvas id="canvas" tabindex="0">此瀏覽器不支援遊戲畫布。</canvas>
   <noscript>請啟用 JavaScript。</noscript>
   <div id="status"><div id="notice">正在載入手機操作驗收版…</div><progress id="progress"></progress></div>
@@ -36,40 +36,53 @@
     url.searchParams.set('build', token);
     return original(url.href, {...(request ? {method:request.method,headers:request.headers,credentials:request.credentials,signal:request.signal} : {}), ...options, cache:'no-store', integrity:expected.get(url.pathname)});
   };
-})([{"file":"index.js","integrity":"sha256-M8lMsxdfMzO4Lio75ejob3eYbwqiBCsWMfY2ek5btro="},{"file":"index.wasm","integrity":"sha256-/HRnnjuX92h4lH/NT74SaMv6YYgYKi4zu8P13Jv6V9A="},{"file":"index.pck","integrity":"sha256-k/oZlCYe+eJlT6MjWYUO5Y9aUFc3noUTsM46E+PB5S8="},{"file":"index.audio.worklet.js","integrity":"sha256-W0dqnJzmQsDuQlZDbRvDHZw4+GisoPmo4qV8GNLewqM="},{"file":"index.audio.position.worklet.js","integrity":"sha256-vjOYW8cWDWv5ZG8lnNhrJZzWewLMspfuXET4rIQye8g="},{"file":"platform.mjs","integrity":"sha256-1s6Kb+A5+Wvc1GUrYszPQ9bZ5eqmHtRsgpAVTIeo8iQ="},{"file":"FONT-LICENSE.txt","integrity":"sha256-urz+ZsigmLL6J5vHJKOjQvgST3fOGJQfvMG7s5gjze0="},{"file":"v6/config/bundle.json","integrity":"sha256-0QTUNVsp1bpXUasoJHU5Le6TGmxILc0EuCIYkXkpMSM="},{"file":"v6/src/core.mjs","integrity":"sha256-RFYh5hfSXZHy36qoC08aLfnMzaUQUZchrpC50WMOO6E="},{"file":"v6/src/base/core.mjs","integrity":"sha256-+22lmUMAoyedEv1SkCTnp46S8IU5XrEvDBtvXRK3BCw="},{"file":"v6/src/base/attributes.mjs","integrity":"sha256-xat8nJbFKUX1bmpGxNI4YXQ2KcZZNES2C0cJ5JaRd44="},{"file":"v6/src/base/random.mjs","integrity":"sha256-B+pex7QvKj9WEKbU8S8EoEEWOq1jtRwqE9Q795B4EoQ="},{"file":"v6/src/base/sampling.mjs","integrity":"sha256-8BPMPcq1G7xdO7nwMGOUK2bBpPWiQn2fhehKQpD8lZs="}],"v0.1.1-3e8263a6961d4bc4");</script>
-<script src="index.js?build=v0.1.1-3e8263a6961d4bc4" integrity="sha256-M8lMsxdfMzO4Lio75ejob3eYbwqiBCsWMfY2ek5btro=" crossorigin="anonymous"></script>
+})([{"file":"index.js","integrity":"sha256-M8lMsxdfMzO4Lio75ejob3eYbwqiBCsWMfY2ek5btro="},{"file":"index.wasm","integrity":"sha256-/HRnnjuX92h4lH/NT74SaMv6YYgYKi4zu8P13Jv6V9A="},{"file":"index.pck","integrity":"sha256-zXz6+jjKDIA/TzPim1K7xeJMG9cyEXQNxcvkxfzSED4="},{"file":"index.audio.worklet.js","integrity":"sha256-W0dqnJzmQsDuQlZDbRvDHZw4+GisoPmo4qV8GNLewqM="},{"file":"index.audio.position.worklet.js","integrity":"sha256-vjOYW8cWDWv5ZG8lnNhrJZzWewLMspfuXET4rIQye8g="},{"file":"platform.mjs","integrity":"sha256-xrDjVsmGzp6qJ0BF5oIQoGYbTXpY7wfj+028pbkX0bw="},{"file":"FONT-LICENSE.txt","integrity":"sha256-urz+ZsigmLL6J5vHJKOjQvgST3fOGJQfvMG7s5gjze0="},{"file":"v6/config/bundle.json","integrity":"sha256-0QTUNVsp1bpXUasoJHU5Le6TGmxILc0EuCIYkXkpMSM="},{"file":"v6/src/core.mjs","integrity":"sha256-ie/ieVTJcAlmYJ36XXHIvw+8Uvw1EpH0zj2wllFsDm0="},{"file":"v6/src/base/core.mjs","integrity":"sha256-HtONImKBKfNLV/mFwkmhyecQUe2vqD9W5B05wJEbwyQ="},{"file":"v6/src/base/attributes.mjs","integrity":"sha256-xat8nJbFKUX1bmpGxNI4YXQ2KcZZNES2C0cJ5JaRd44="},{"file":"v6/src/base/random.mjs","integrity":"sha256-B+pex7QvKj9WEKbU8S8EoEEWOq1jtRwqE9Q795B4EoQ="},{"file":"v6/src/base/sampling.mjs","integrity":"sha256-mQxjXRDQBl3qb6ARQEfClQ/lnsKY3O+QCf+Jq+PInh0="}],"v0.1.2-ab691fea103844f9");</script>
+<script src="index.js?build=v0.1.2-ab691fea103844f9" integrity="sha256-M8lMsxdfMzO4Lio75ejob3eYbwqiBCsWMfY2ek5btro=" crossorigin="anonymous"></script>
   <script>
-    (function installPlayableDisplay() {
-  const canvas = document.getElementById('canvas');
-  let pending = false;
+    (function installResponsiveDisplay(settings) {
+  const canvas=document.getElementById('canvas');
+  let queued=false, godot=null, resizeListener=null;
+  function dimensions() {
+    const visual=window.visualViewport, root=document.documentElement;
+    const normal=!visual||Math.abs(visual.scale-1)<0.01;
+    return {width:Math.max(1,Math.round(Math.min(normal&&visual?visual.width:innerWidth,root.clientWidth||innerWidth))),height:Math.max(1,Math.round(Math.min(normal&&visual?visual.height:innerHeight,root.clientHeight||innerHeight))),left:normal&&visual?visual.offsetLeft:0,top:normal&&visual?visual.offsetTop:0};
+  }
   function sync() {
-    pending = false;
-    const visual = window.visualViewport;
-    // 縮放手勢期間沿用版面尺寸，避免把 pinch zoom 當成裝置旋轉。
-    const normal = !visual || Math.abs(visual.scale - 1) < 0.01;
-    const root = document.documentElement;
-    const width = Math.max(1, Math.min(normal && visual ? visual.width : innerWidth, root.clientWidth || innerWidth));
-    const height = Math.max(1, Math.min(normal && visual ? visual.height : innerHeight, root.clientHeight || innerHeight));
-    const ratio = 1;
-    Object.assign(canvas.style, {position:'fixed', left:`${normal && visual ? visual.offsetLeft : 0}px`, top:`${normal && visual ? visual.offsetTop : 0}px`, width:`${width}px`, height:`${height}px`});
-    // 不要每幀重設 width/height：即使值相同也會清空 GL 狀態。
-    const w = Math.max(1, Math.floor(width * ratio)), h = Math.max(1, Math.floor(height * ratio));
-    if (canvas.width !== w) canvas.width = w;
-    if (canvas.height !== h) canvas.height = h;
+    queued=false;
+    const view=dimensions(), ratio=Math.max(1,Math.min(devicePixelRatio||1,settings.max_render_scale));
+    Object.assign(canvas.style,{position:'fixed',left:view.left+'px',top:view.top+'px',width:view.width+'px',height:view.height+'px'});
+    const w=Math.round(view.width*ratio),h=Math.round(view.height*ratio);
+    if(canvas.width!==w)canvas.width=w;
+    if(canvas.height!==h)canvas.height=h;
+    window.dispatchEvent(new Event('rpg-display-resized'));
+    resizeListener?.();
   }
-  function schedule() { if (!pending) { pending = true; requestAnimationFrame(sync); } }
-  for (const event of ['resize','orientationchange','pageshow']) window.addEventListener(event, schedule);
-  window.visualViewport?.addEventListener('resize', schedule);
-  window.visualViewport?.addEventListener('scroll', schedule);
-  document.addEventListener('visibilitychange', schedule);
-  // 跨螢幕 DPR 改變即使 CSS 尺寸未變也要更新。
-  function watchRatio() {
-    matchMedia(`(resolution: ${devicePixelRatio || 1}dppx)`).addEventListener('change', () => { schedule(); watchRatio(); }, {once:true});
-  }
-  watchRatio(); sync();
-})();
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+  for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  window.visualViewport?.addEventListener('scroll',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  function watch(){matchMedia(`(resolution: ${devicePixelRatio||1}dppx)`).addEventListener('change',()=>{schedule();watch()},{once:true})}
+  const overlay=document.createElement('div');overlay.id='display-diagnostics';overlay.hidden=true;
+  overlay.style.cssText='position:fixed;inset:0;z-index:100;box-sizing:border-box;overflow:auto;background:#10151efa;color:#ebe5d8;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));font:16px system-ui';
+  const title=document.createElement('h2');title.textContent='手機顯示診斷 V'+settings.version;
+  const close=document.createElement('button');close.textContent='關閉診斷';close.style.cssText='min-height:44px;font:16px system-ui';
+  const text=document.createElement('pre');text.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:14px monospace';
+  overlay.append(title,close,text);document.body.append(overlay);
+  function report(){if(typeof window.RPGMobile?.requestReport==='function'){window.RPGMobile.requestReport();godot=JSON.parse(window.RPGMobile.report).display}const rect=canvas.getBoundingClientRect(),visual=window.visualViewport;return {version:settings.version,userAgent:navigator.userAgent,standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,inner:[innerWidth,innerHeight],client:[document.documentElement.clientWidth,document.documentElement.clientHeight],visualViewport:visual?{width:visual.width,height:visual.height,offsetLeft:visual.offsetLeft,offsetTop:visual.offsetTop,scale:visual.scale}:null,dpr:devicePixelRatio,canvasCSS:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},render:[canvas.width,canvas.height],renderScale:canvas.width/rect.width,godot}}
+  let previousInput='';
+  function open(){text.textContent=JSON.stringify(report(),null,2);overlay.hidden=false;previousInput=canvas.style.pointerEvents;canvas.style.pointerEvents='none'}
+  close.onclick=()=>{overlay.hidden=true;canvas.style.pointerEvents=previousInput;canvas.focus()};
+  window.RPGDisplay={report,open,setResizeListener(callback){resizeListener=callback},updateGodot(value){godot=JSON.parse(value);const badge=document.getElementById('release-version');if(badge){badge.style.pointerEvents='auto';badge.style.cursor='pointer';badge.setAttribute('role','button');badge.tabIndex=0;badge.title='開啟手機顯示診斷';badge.onclick=open;badge.onkeydown=event=>{if(event.key==='Enter'||event.key===' ')open()};badge.hidden=godot.page==='battle'}if(!overlay.hidden)text.textContent=JSON.stringify(report(),null,2)}};
+  watch();sync();
+})({
+  "version": "0.1.2",
+  "max_render_scale": 3,
+  "note": "僅Web顯示解析度上限，不含遊戲規則。CSS實際可用尺寸決定Godot UI視口。"
+}
+);
     const rpgCanvas = document.getElementById("canvas"); const rpgGetContext = rpgCanvas.getContext.bind(rpgCanvas); rpgCanvas.getContext = (kind, attributes) => rpgGetContext(kind, kind === "webgl2" ? {...attributes, antialias:true} : attributes);
-    const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":10038712,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":10047808,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
     const GODOT_THREADS_ENABLED = false;
     const engine = new Engine(GODOT_CONFIG);
     const status = document.getElementById('status');
@@ -78,7 +91,7 @@
     const missing = Engine.getMissingFeatures({threads:GODOT_THREADS_ENABLED});
     async function start() {
       if (missing.length) throw new Error('此瀏覽器缺少必要功能：'+missing.join('、'));
-      const platform = await import('./platform.mjs?build=v0.1.1-3e8263a6961d4bc4');
+      const platform = await import('./platform.mjs?build=v0.1.2-ab691fea103844f9');
       await platform.installPlatform();
       await engine.startGame({onProgress(current,total){
         if(total>0){progress.max=total;progress.value=current;}
